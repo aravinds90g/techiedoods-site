@@ -1,0 +1,357 @@
+/* Motion layer — scroll reveals, ambient movement, and interaction details. */
+
+.motion-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 120;
+  height: 2px;
+  background: var(--v-brand);
+  transform: scaleX(var(--scroll-progress, 0));
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+
+.site-header {
+  transition:
+    background-color 260ms ease,
+    box-shadow 260ms ease;
+}
+
+.site-header.is-scrolled {
+  background: color-mix(in srgb, var(--v-cream) 97%, transparent);
+  box-shadow: 0 12px 36px rgba(13, 13, 12, 0.06);
+}
+
+/* ---------- hero atmosphere ---------- */
+
+.p-hero {
+  position: relative;
+  overflow: clip;
+}
+
+.p-hero::before,
+.p-hero::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 50%;
+  filter: blur(22px);
+}
+
+.p-hero::before {
+  width: min(58vw, 760px);
+  aspect-ratio: 1;
+  right: -12%;
+  top: -52%;
+  background: radial-gradient(
+    circle,
+    rgba(22, 67, 212, 0.13) 0%,
+    rgba(22, 67, 212, 0) 64%
+  );
+  animation: p-aura 18s ease-in-out infinite alternate;
+}
+
+.p-hero::after {
+  width: min(36vw, 460px);
+  aspect-ratio: 1;
+  left: 30%;
+  bottom: -58%;
+  background: radial-gradient(
+    circle,
+    rgba(225, 173, 27, 0.14) 0%,
+    rgba(225, 173, 27, 0) 66%
+  );
+  animation: p-aura 22s 2s ease-in-out infinite alternate-reverse;
+}
+
+.p-hero-inner {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes p-aura {
+  from {
+    transform: translate3d(-2%, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(3%, 4%, 0) scale(1.08);
+  }
+}
+
+/* ---------- CTA orbit ---------- */
+
+@keyframes p-orbit-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.p-cta-orbit {
+  animation: p-orbit-spin 32s linear infinite;
+}
+
+.p-cta-orbit span {
+  box-shadow: 0 0 0 5px rgba(225, 173, 27, 0.16);
+}
+
+/* ---------- ticker ---------- */
+
+.p-ticker {
+  --ticker-control: 62px;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(251, 246, 239, 0.12);
+  background: var(--v-ink);
+  color: var(--v-cream);
+}
+
+.p-ticker::after {
+  content: "";
+  position: absolute;
+  right: var(--ticker-control);
+  top: 0;
+  bottom: 0;
+  z-index: 1;
+  width: 36px;
+  background: linear-gradient(to right, transparent, var(--v-ink));
+  pointer-events: none;
+}
+
+.p-ticker-track {
+  display: flex;
+  width: max-content;
+  animation: p-ticker-scroll 34s linear infinite;
+}
+
+.p-ticker-track.is-paused {
+  animation-play-state: paused;
+}
+
+.p-ticker-toggle {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--ticker-control);
+  border: 0;
+  background: var(--v-brand);
+  color: var(--v-cream);
+  cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.p-ticker-toggle:hover {
+  background: var(--v-signal);
+  color: var(--v-ink);
+}
+
+.p-ticker-toggle:focus-visible {
+  outline-color: var(--v-cream);
+}
+
+.p-ticker-toggle span {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 8px;
+  letter-spacing: 0.07em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.p-ticker-group {
+  display: flex;
+  flex: none;
+}
+
+.p-ticker-group span {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 0 24px;
+  border-right: 1px solid rgba(251, 246, 239, 0.12);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 10px;
+  letter-spacing: 0.11em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.p-ticker-group em {
+  font-style: normal;
+  font-size: 8.5px;
+  letter-spacing: 0.04em;
+  color: var(--v-signal);
+}
+
+.p-ticker-group span::after {
+  content: "✦";
+  margin-left: 4px;
+  font-size: 9px;
+  color: rgba(251, 246, 239, 0.4);
+}
+
+@keyframes p-ticker-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------- interaction details ---------- */
+
+.site-brand svg {
+  transition: transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.site-brand:hover svg {
+  transform: rotate(90deg);
+}
+
+.p-btn {
+  transition:
+    background-color 220ms ease,
+    border-color 220ms ease,
+    color 220ms ease,
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.p-btn:hover {
+  transform: translateY(-2px);
+}
+
+.svc-index {
+  transition:
+    color 300ms ease,
+    transform 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.svc-card:hover .svc-index {
+  transform: translateY(-4px);
+}
+
+.featured-art-mark {
+  transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.featured:hover .featured-art-mark {
+  transform: translate(8px, -8px);
+}
+
+.post-card {
+  transition:
+    background-color 260ms ease,
+    color 260ms ease,
+    transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.post-card:hover {
+  transform: translateY(-3px);
+}
+
+.role-arrow {
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.role:hover .role-arrow {
+  transform: translate(3px, -3px);
+}
+
+.site-footer-col a {
+  transition:
+    color 160ms ease,
+    transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.site-footer-col a:hover {
+  transform: translateX(4px);
+}
+
+.field {
+  transition: color 180ms ease;
+}
+
+.field:focus-within label {
+  color: var(--v-brand);
+}
+
+.faq-item[open] > p {
+  animation: p-fade-in 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes p-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- responsive motion ---------- */
+
+@media (max-width: 760px) {
+  .p-ticker {
+    --ticker-control: 54px;
+  }
+
+  .p-ticker-group span {
+    min-height: 44px;
+    padding: 0 16px;
+    font-size: 9px;
+  }
+
+  .p-hero::before {
+    width: 90vw;
+    right: -35%;
+    top: -30%;
+  }
+
+  .p-hero::after {
+    width: 60vw;
+    left: 5%;
+    bottom: -42%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-progress {
+    display: none;
+  }
+
+  .p-hero::before,
+  .p-hero::after,
+  .p-cta-orbit,
+  .p-ticker-track,
+  .faq-item[open] > p {
+    animation: none;
+  }
+
+  .p-ticker-group[aria-hidden="true"] {
+    display: none;
+  }
+
+  .p-ticker-toggle {
+    display: none;
+  }
+
+  .site-header {
+    transition: none;
+  }
+
+  .p-btn:hover,
+  .post-card:hover,
+  .site-brand:hover svg,
+  .role:hover .role-arrow,
+  .featured:hover .featured-art-mark,
+  .svc-card:hover .svc-index,
+  .site-footer-col a:hover {
+    transform: none;
+  }
+}

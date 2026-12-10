@@ -1,0 +1,65 @@
+/* Load wipe: the page stays hidden until the tomato scribble unwinds. */
+
+main.site-main {
+  visibility: hidden;
+  animation: v-reveal-main 0s 4s forwards;
+}
+
+html[data-page-revealed="true"] main.site-main {
+  visibility: visible;
+  animation: none;
+}
+
+.load-wipe {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: block;
+  overflow: clip;
+  pointer-events: none;
+  color: var(--v-brand);
+  animation: v-hide-wipe 0s 4s forwards;
+}
+
+.load-wipe svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.load-wipe path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 30%;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.load-wipe[data-transition-ready="true"] {
+  display: none;
+  animation: none;
+}
+
+@keyframes v-reveal-main {
+  to {
+    visibility: visible;
+  }
+}
+
+@keyframes v-hide-wipe {
+  to {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .load-wipe {
+    display: none;
+    animation: none;
+  }
+
+  main.site-main {
+    visibility: visible;
+    animation: none;
+  }
+}

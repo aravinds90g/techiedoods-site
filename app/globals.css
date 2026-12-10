@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+:root {
+  --v-ink: #0d0d0c;
+  --v-cream: #fbf6ef;
+  --v-muted: rgba(13, 13, 12, 0.60);
+  --v-hint: rgba(13, 13, 12, 0.60);
+  --v-line: rgba(13, 13, 12, 0.14);
+  --v-brand: #1643d4;
+  --v-signal: #e1ad1b;
+  --u: min(0.069444vw, 0.104167svh);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--v-cream);
+  color: var(--v-ink);
+  font-family: var(--font-inter-tight), system-ui, sans-serif;
+  font-weight: 400;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+img,
+svg {
+  display: block;
+}
+
+::selection {
+  background: var(--v-ink);
+  color: var(--v-cream);
+}
+
+:focus-visible {
+  outline: 2px solid var(--v-ink);
+  outline-offset: 3px;
+}
